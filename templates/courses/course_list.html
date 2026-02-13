@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Course Catalog | GlobalEdu Hub{% endblock %}
+
+{% block content %}
+<div class="course-catalog">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2>Course Catalog</h2>
+        <div class="filters">
+            <select class="btn" style="background: white; border: 1px solid var(--border);">
+                <option>All Categories</option>
+                {% for cat in categories %}
+                <option>{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="course-grid">
+        {% for course in courses %}
+        <div class="card course-card">
+            <div class="course-img">
+                {% if course.thumbnail %}
+                <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}"
+                    style="width: 100%; height: 100%; object-fit: cover;">
+                {% endif %}
+            </div>
+            <h3>{{ course.title }}</h3>
+            <p style="color: var(--secondary); margin: 0.5rem 0; font-size: 0.875rem;">
+                {{ course.description|truncatewords:20 }}
+            </p>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                <span style="font-weight: 700; color: var(--primary);">${{ course.price }}</span>
+                <a href="{% url 'courses:course_detail' course.slug %}" class="btn btn-primary">Enroll Now</a>
+            </div>
+        </div>
+        {% empty %}
+        <p>No courses found matching your criteria.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

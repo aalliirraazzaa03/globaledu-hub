@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GlobalEdu Hub - Enterprise LMS{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo"></div>
+            <h1 class="sidebar-title">GlobalEdu</h1>
+        </div>
+        <nav>
+            <a href="/" class="nav-item active">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+            <a href="/courses/" class="nav-item">
+                <i class="fas fa-book-open"></i> Courses
+            </a>
+            <a href="/students/" class="nav-item">
+                <i class="fas fa-users"></i> Students
+            </a>
+            <a href="/assessments/" class="nav-item">
+                <i class="fas fa-clipboard-check"></i> Assessments
+            </a>
+            <a href="/messages/" class="nav-item">
+                <i class="fas fa-comment-dots"></i> Messaging
+            </a>
+            <a href="/analytics/" class="nav-item">
+                <i class="fas fa-chart-line"></i> Analytics
+            </a>
+            <a href="/settings/" class="nav-item">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <div class="search-bar">
+                <!-- Search input would go here -->
+            </div>
+            <div class="user-profile">
+                <span>Welcome, <strong>Admin</strong></span>
+                <div class="avatar"></div>
+            </div>
+        </header>
+
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+</body>
+</html>

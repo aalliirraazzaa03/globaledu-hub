@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | GlobalEdu Hub{% endblock %}
+
+{% block content %}
+<div class="dashboard-overview">
+    <h2 style="margin-bottom: 1.5rem;">Platform Overview</h2>
+
+    <div class="stats-grid">
+        <div class="card stat-card">
+            <div class="label">Total Students</div>
+            <div class="value">{{ total_students }}</div>
+            <div class="trend" style="color: var(--accent);">+12% from last month</div>
+        </div>
+        <div class="card stat-card">
+            <div class="label">Active Courses</div>
+            <div class="value">{{ total_courses }}</div>
+            <div class="trend">Published</div>
+        </div>
+        <div class="card stat-card">
+            <div class="label">Total Enrollments</div>
+            <div class="value">{{ total_enrollments }}</div>
+            <div class="trend" style="color: var(--accent);">+5% today</div>
+        </div>
+        <div class="card stat-card">
+            <div class="label">Users Online</div>
+            <div class="value">{{ active_now }}</div>
+            <div class="trend">Live tracking</div>
+        </div>
+    </div>
+
+    <div class="dashboard-sections" style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;">
+        <div class="recent-activity card">
+            <h3 style="margin-bottom: 1rem;">Recent Courses</h3>
+            <div class="course-list">
+                {% for course in recent_courses %}
+                <div class="course-item"
+                    style="display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border);">
+                    <div style="width: 80px; height: 50px; background: #ddd; border-radius: 4px;"></div>
+                    <div>
+                        <h4 style="margin: 0;">{{ course.title }}</h4>
+                        <p style="color: var(--secondary); font-size: 0.875rem;">By {{
+                            course.instructor.get_full_name|default:course.instructor.username }}</p>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No courses created yet.</p>
+                {% endfor %}
+            </div>
+            <button class="btn btn-primary" style="margin-top: 1rem;">View All Courses</button>
+        </div>
+
+        <div class="quick-actions card">
+            <h3 style="margin-bottom: 1rem;">Quick Actions</h3>
+            <div class="actions-list" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <button class="btn" style="background: #f1f5f9; text-align: left;">Create New Course</button>
+                <button class="btn" style="background: #f1f5f9; text-align: left;">Generate Report</button>
+                <button class="btn" style="background: #f1f5f9; text-align: left;">Manage Users</button>
+                <button class="btn" style="background: #f1f5f9; text-align: left;">Platform Settings</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
